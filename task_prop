@@ -1,0 +1,57 @@
+Task proposal:
+
+A "quote finder" tool that takes input from the user and scans through directories recursively, finds matches, and displays them.
+
+The quote finder should be able to accept single words, phrases, and non-contiguous words - the program will then display them and metadata from which they are received.
+Depending on the users input, it will also show preceding and proceeding lines to a point (examples below).
+It can all be displayed by CLI recursively depending on the type of data requested as well.
+
+The program should be able to sift through any type of text-based media: song lyrics, literature, movie & TV scripts, academic articles etc - it just depends what you put in the directory.
+
+Example: A directory with every "Seinfeld" script.
+
+Ex 1(one word example) Input request:
+{inputType:1},{ inputString:"bob"},{precedingWords:6},{proceedingWords:3},{displayType:TV} -
+1) parse through every episode
+2) make linkedlists of those with "bob" in it
+3) retrieve the preceding 6 words and proceeding 3
+4) format them and display each instance like below with Metadata and character Dialogue:
+
+|Season	|Ep #	|Output|
+-----------------------------------------------------------------------------------------
+|8	|6	|Elaine	:... Jer. Are you going to this Bob Sacamano party?
+----------------|Jerry	:Am ...
+-----------------------------------------------------------------------------------------
+|3	|17	|Kramer	:Hey.
+----------------|Jerry	:Hey.
+		|Kramer	:You know my friend, Bob Sacamano?
+		|Jerry	:Oh, the
+-----------------------------------------------------------------------------------------
+|5	|3	|KRAMER	:...got rabies, just like my friend Bob Sacamano. She's delirious.
+------------------------------------------------------------------------------------------
+
+
+There are plenty more references to "Bob" but this serves enough as an example of the goal, it shows the preceding 6 and proceeding 3 words.
+The purpose being it would jog the users memory of which episode he was thinking of.
+It also shows the Ep # and Season, which would be considered metadata - and the Characters speaking which aren't considered words and need to edited programmatically.
+
+phrases would act similarly to oneword arguments, but the entire phrase would need to match. e.g "Bob Sacamano" would filter out any text with only "Bob"
+
+"discontinuous words", would act a little differently, let's say you had two words that are close to each other but not necessarily right next to each other.
+e.g "rabies,bob" with a max distance of 30 words would return season 5 episode 3
+
+WHY THIS WORKS AS A PROJECT:
+The act of getting the preceding and proceeding words/lines, editing them, works fantastically for the purpose of comparing functions in different types of linked lists.
+For example in a singly-linked list it would need to completely start from the beginning to fetch the preceding lines,
+which might not be much in a small TV script but in a 4000 page novel it might be noticeable.
+Whereas a doubly linked list could just go back a couple steps.
+We could provide the option to try different implementation methods within the menu which would measure the differences in run-time as well,
+to test if our expectations of which type of linked list would work best depending on its purpose.
+
+As it stands, I feel this should satisfy the project requirements, is a somewhat interesting tool, and would be relatively straightforward to build.
+Everything is obviously just a rough draft of what we could do and how it could be implemented, this proposal is exactly that - a proposal, not even a flexible plan yet.
+So if ANY ASPECT is found disagreeable we can change it.
+If it proves to be exceedingly simple there is definitely a lot of potential for improvements and added features to this concept as well
+e.g comparing top "phrases", "words" etc.. to other directories of media.
+
+If we agree to this proposal we should set a meeting date to hammer out the details and discuss strategies/possible improvements and suggestions etc...
