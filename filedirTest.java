@@ -1,4 +1,4 @@
-import userInput.*;
+import bin.*;
 import java.util.Scanner;
 import java.io.File;
 
