@@ -34,23 +34,7 @@ public class SinglyLinkedList extends List{
 	}
 
 	public SinglyLinkedList(File file){
-		try{
-			Scanner fileIn = new Scanner(file);
-			while(fileIn.hasNextLine()){
-				String snippet = fileIn.nextLine();
-				if(isCharacterName(snippet))
-					addNode(snippet.trim(), true);
-				else{
-					snippet = snippet.replaceAll("^\\s+", "");
-					String[] tmp = snippet.split(" ");
-					for(int i = 0; i < tmp.length; ++i)
-						if(!(tmp[i].equals("\n")))
-							addNode(tmp[i], false);
-				}
-			}
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
+		this.parseFile(file);
 	}
 	//addNode() will add a new node to the list
 	public void addNode(String sendTxt, boolean isChr) {
