@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import java.util.ArrayList;
 
 public class SinglyLinkedList extends List{
 
@@ -12,13 +13,95 @@ public class SinglyLinkedList extends List{
 	protected Node tail = null;
 	protected String airDate="to be implemented";
 	protected String writer="to be implemented";
-	protected String title="to be implemented";
+	protected String title;
+	private CollectTasks myTasks;
+	private ArrayList<Node> myMatches;
+	private File myFile;
 
+	public SinglyLinkedList(File file, CollectTasks listTasks){
+		this.parseFile(file);
+		this.myTasks = listTasks;
+		this.myMatches = findHeads(myTasks.getQuery());
+		this.myFile = file;
+	}
+
+	private ArrayList<Node> findHeads(String query){
+		ArrayList<Node> matches = new ArrayList<Node>();
+		Node current = head;
+		while(current != null) {
+			if(!(current.isCharacter))
+				if(current.txt.toLowerCase().contains(query.toLowerCase()))
+					matches.add(current);
+			current = current.next;
+		}
+		return matches;
+	}
+
+	private String processMatch(Node match, int pre, int post){
+		String lastChar = "";
+		if(pre == 0)
+			lastChar = getLastCharacter(match, getNodeDistance(match), 0);
+		return ("\n##Instance##" + lastChar + getPreStr(match, pre, 0) + match.toString().toUpperCase() + getPostStr(match, post) + "\n");
+	}
+
+	private String getPostStr(Node match, int max){
+		String res = "";
+		int i = 0;
+		Node current = match.next;
+		while(current != null && i < max){
+			res = res.concat(current.toString());
+			if(!(current.isCharacter))
+				++i;
+			current = current.next;
+		}
+		if(current.next.isCharacter)
+			return res;
+		return (res + "...\n");
+	}
+
+	private int getNodeDistance(Node match){
+		int i = 0;
+		Node current = head;
+		while(current != null && current != match){
+			current = current.next;
+			++i;
+		}
+		return i;
+	}
+
+	private String getPreStr(Node match, int max, int c){
+		Node current = head;
+		while(current != null && current != match && c < max){
+			if(current.next == match){
+				if (!(current.isCharacter))
+					++c;
+				return (getPreStr(current, max, c).concat(current.toString()));
+			}
+			current = current.next;
+		}
+		if(c==max && !(current.isCharacter))
+			return (getLastCharacter(match, getNodeDistance(match), 0).concat(current.toString()));
+		return (current.toString());
+	}
+
+	private String getLastCharacter(Node match, int max, int c){
+		if(match.isCharacter)
+			return "";
+		Node current = head;
+		while(current != null && current != match && c < max){
+			if(current.next == match && current.isCharacter)
+				return (current.toString() + "...");
+			if(current.next == match)
+				return getLastCharacter(current, max, c+1);
+			current = current.next;
+		}
+		return "";
+	}
 
 	class Node{
-		private String txt;
-		private boolean isCharacter;
-		private Node next;
+		public String txt;
+		public boolean isCharacter;
+		public Node next;
 
 		public Node(String in, boolean isChr) {
 			this.isCharacter = isChr;
@@ -33,41 +116,27 @@ public class SinglyLinkedList extends List{
 		}
 	}
 
-	public SinglyLinkedList(File file){
-		this.parseFile(file);
-	}
-	//addNode() will add a new node to the list
 	public void addNode(String sendTxt, boolean isChr) {
-		//Create a new node
 		Node newNode = new Node(sendTxt, isChr);
-		//Checks if the list is empty
 		if(head == null) {
-			//If list is empty, both head and tail will point to new node
 			head = newNode;
 			tail = newNode;
 		}
 		else {
-			//newNode will be added after tail such that tail's next will point to newNode
 			tail.next = newNode;
-			//newNode will become new tail of the list
 			tail = newNode;
 		}
 	}
 
 
-	/*public String toString(){
-		Node current = head;
+	public String toString(){
 		String res = "";
-		while(current != null) {
-			res = res.concat(current.toString());
-			current = current.next;
-		}
-		res = res.concat("\ntest");
-		return res;
-	}*/
-	//display() will display all the nodes present in the list
-	public void display() {
-	//Node current will point to head
+		for(int i = 0; i < myMatches.size(); ++i)
+			res = res.concat(processMatch(myMatches.get(i), myTasks.precedingUnitsGet(), myTasks.getUnitsProceeding()));
+		return ("\nFile: " + myFile.getAbsolutePath() + "\nTitle: " + myFile.getName() + "\nRelevant Text:" + res);
+	}
+
+	public void outputWholeList() {
 	Node current = head;
 
 	if(head == null) {
@@ -76,7 +145,6 @@ public class SinglyLinkedList extends List{
 	}
 	System.out.print("Nodes of singly linked list: ");
 	while(current != null) {
-		 //Prints each node by incrementing pointer
 		 System.out.print(current);
 		 current = current.next;
 		}
