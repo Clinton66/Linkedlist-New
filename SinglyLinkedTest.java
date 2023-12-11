@@ -8,9 +8,9 @@ public class SinglyLinkedTest{
 		File mySearchDir = getDirChoice.transferSelection();//for clarity
 		DirForMatches prefilterDir = new DirForMatches(mySearchDir, getTasks);//sending selected directory with selected choices to undergo a "prefilter" any files with no chance at a match
 		File[] prefilteredFiles = prefilterDir.getPossibleMatches();//for clarity, gets the files that contain the queried phrase
-		for(int i = 0; i < 2; ++i){
-			SinglyLinkedList test = new SinglyLinkedList(prefilteredFiles[i]);
-			test.display();
+		for(int i = 0; i < 10; ++i){
+			SinglyLinkedList test = new SinglyLinkedList(prefilteredFiles[i], getTasks);
+			System.out.print(test);
 		}
 		//switch that sends the "prefiltered files" to a respective factory to process them into chosen list type
 		/*switch(getTasks.getListType())
