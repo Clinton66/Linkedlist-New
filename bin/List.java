@@ -44,6 +44,9 @@ public abstract class List implements TextTypeTools{
 			e.printStackTrace();
 		}
 	}
+	public void addNode(String txt, boolean isChr){
+		//override this method
+	}
 
 	public boolean isCharacterName(String src){
 		Pattern a = Pattern.compile("^\\s*([A-Z]+)$");		//("\\s*[A-Z0-9]*");
@@ -51,19 +54,25 @@ public abstract class List implements TextTypeTools{
 		return b.matches();
 	}
 
-	public void addNode(String sendTxt, boolean isChr) {
-
+	protected void collectAllMeta(File file){
+		String[] metaData = {"title=","writer=","prod_date="};
+		this.airDate = ("Date: " + getMeta(metaData[2], file).trim());
+		this.writer = ("Writer: " + getMeta(metaData[1], file));
+		this.title = ("Title: " + getMeta(metaData[0], file));
 	}
 
 
-	/*public String toString(){ not yet implemented
-		Node current = head;
-		String res = "";
-		while(current != null) {
-			res = res.concat(current.toString());
-			current = current.next;
+	private String getMeta(String str, File file){
+		try{
+			Scanner fileIn = new Scanner(file);
+			while(fileIn.hasNextLine()){
+				String snippet = fileIn.nextLine();
+				if(snippet.contains(str))
+					return (snippet.replaceAll(str, "") + "\n");
+				}
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
 		}
-		res = res.concat("\ntest");
-		return res;
-	}*/
+		return "Not Found\n";
+	}
 }

@@ -6,14 +6,11 @@ import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.util.ArrayList;
 
-public class SinglyLinkedList extends List{
+public class SinglyLinkedList extends List {
 
 	//Represent the head and tail of the singly linked list
-	protected Node head = null;
-	protected Node tail = null;
-	protected String airDate="to be implemented";
-	protected String writer="to be implemented";
-	protected String title;
+	private Node head = null;
+	private Node tail = null;
 	private CollectTasks myTasks;
 	private ArrayList<Node> myMatches;
 	private File myFile;
@@ -23,6 +20,7 @@ public class SinglyLinkedList extends List{
 		this.myTasks = listTasks;
 		this.myMatches = findHeads(myTasks.getQuery());
 		this.myFile = file;
+		collectAllMeta(myFile);
 	}
 
 	private ArrayList<Node> findHeads(String query){
@@ -128,25 +126,24 @@ public class SinglyLinkedList extends List{
 		}
 	}
 
-
 	public String toString(){
 		String res = "";
 		for(int i = 0; i < myMatches.size(); ++i)
 			res = res.concat(processMatch(myMatches.get(i), myTasks.precedingUnitsGet(), myTasks.getUnitsProceeding()));
-		return ("\nFile: " + myFile.getAbsolutePath() + "\nTitle: " + myFile.getName() + "\nRelevant Text:" + res);
+		return ("\nFile: " + myFile.getAbsolutePath() + "\n" + title + writer + airDate + "\nRelevant Text:" + res);
 	}
 
 	public void outputWholeList() {
-	Node current = head;
+		Node current = head;
 
-	if(head == null) {
-		 System.out.print("List is empty");
-		 return;
-	}
-	System.out.print("Nodes of singly linked list: ");
-	while(current != null) {
-		 System.out.print(current);
-		 current = current.next;
+		if(head == null) {
+			 System.out.print("List is empty");
+			 return;
+		}
+		System.out.print("Nodes of singly linked list: ");
+		while(current != null) {
+			 System.out.print(current);
+			 current = current.next;
 		}
 	}
 }
